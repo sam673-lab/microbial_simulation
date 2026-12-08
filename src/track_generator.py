@@ -3,6 +3,7 @@ Functions for generating tracks
 """
 
 import numpy as np
+import os
 
 K_B = 1.380649e-23  # Boltzmann constant (J/K)
 
@@ -146,7 +147,7 @@ def generate_motile_track(
     return track
 
 def save_track_to_csv(track: np.ndarray, filename: str) -> None:
-    np.savetxt(filename, track, delimiter="\t", header=None, comments='', fmt='%.4f')
+    np.savetxt(filename, track, delimiter="\t", header='', comments='', fmt='%.4f')
 
 
 def main():
@@ -166,13 +167,33 @@ def main():
     mean_tumble_angle_deg = 68.0
     std_tumble_angle_deg = 36.0
 
+    """
+    E. coli parameters
+    radius = 1e-6
+    swim_speed = 25e-6
+    tumble_rate = 1.0
+    mean_tumble_angle_deg = 68.0
+    std_tumble_angle_deg = 36.0
+
+    Random species 2 parameters
+    radius = 2e-6
+    swim_speed = 40e-6
+    tumble_rate = 1.5
+    mean_tumble_angle_deg = 160.0
+    std_tumble_angle_deg = 25.0
+
+    """
+
 
     diffusion_coefficient = compute_diffusion_coefficient(radius, temperature, dynamic_viscosity)
-    print(f"Diffusion Coefficient: {diffusion_coefficient:.2e} m^2/s")
 
     ## Create N tracks and save them in a location
-    N_tracks = 100
-    save_loc = "tracks"
+    N_tracks = 1000
+    save_loc = "tracks/species_2/"
+    if not os.path.exists(save_loc):
+        os.makedirs(save_loc)
+    master_rng = np.random.default_rng(42)  # Master random number generator for reproducibility
+
     for i in range(N_tracks):
         track = generate_motile_track(
             num_steps=num_steps,
@@ -182,7 +203,7 @@ def main():
             tumble_rate=tumble_rate,
             mean_tumble_angle_deg=mean_tumble_angle_deg,
             std_tumble_angle_deg=std_tumble_angle_deg,
-            seed=42
+            seed=master_rng
         )
         save_track_to_csv(track, f"{save_loc}/track_{i}.txt")
 
