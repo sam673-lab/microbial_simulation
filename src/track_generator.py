@@ -2,8 +2,9 @@
 Functions for generating tracks
 """
 
-import numpy as np
 import os
+
+import numpy as np
 
 K_B = 1.380649e-23  # Boltzmann constant (J/K)
 
