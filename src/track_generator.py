@@ -110,6 +110,9 @@ def generate_motile_track(
 
     Returns:
     - A 3D numpy array of shape (num_steps, 3) representing the x, y, and z positions at each step
+
+    Notes:
+    - No rotational diffusion
     """
     rng = np.random.default_rng(seed)
 
@@ -162,26 +165,40 @@ def main():
     ########################################
     ## change these for different species ##
     ########################################
-    radius = 1e-6  # Particle radius in meters
-    swim_speed = 25e-6  # Swimming speed in m/s
-    tumble_rate = 1.0  # Tumble rate in rad/s
-    mean_tumble_angle_deg = 68.0
-    std_tumble_angle_deg = 36.0
+    radius = 2e-6  # Particle radius in meters
+    swim_speed = 22e-6  # Swimming speed in m/s
+    tumble_rate = 2.0 # Tumble rate in rad/s
+    mean_tumble_angle_deg = 100.0
+    std_tumble_angle_deg = 50.0
 
     """
-    E. coli parameters
+    E. coli parameters (species 1)
     radius = 1e-6
     swim_speed = 25e-6
     tumble_rate = 1.0
     mean_tumble_angle_deg = 68.0
     std_tumble_angle_deg = 36.0
 
-    Random species 2 parameters
+    species 2
     radius = 2e-6
     swim_speed = 40e-6
     tumble_rate = 1.5
     mean_tumble_angle_deg = 160.0
     std_tumble_angle_deg = 25.0
+
+    species 3
+    radius = 1e-6
+    swim_speed = 30e-6
+    tumble_rate = 1.6
+    mean_tumble_angle_deg = 71.0
+    std_tumble_angle_deg = 48.0
+    
+    species 4
+    radius = 2e-6
+    swim_speed = 22e-6
+    tumble_rate = 2.0
+    mean_tumble_angle_deg = 100.0
+    std_tumble_angle_deg = 50.0   
 
     """
 
@@ -190,7 +207,7 @@ def main():
 
     ## Create N tracks and save them in a location
     N_tracks = 1000
-    save_loc = "tracks/species_2/"
+    save_loc = "tracks/species_4/"
     if not os.path.exists(save_loc):
         os.makedirs(save_loc)
     master_rng = np.random.default_rng(42)  # Master random number generator for reproducibility
